@@ -13,6 +13,10 @@ jobs:
       - name: Unzip project
         run: unzip -o LightWarsSensorTest.zip -d extracted
 
+      - name: Enable AndroidX
+        run: |
+          printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\n" > extracted/sensor-test/gradle.properties
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
