@@ -1,4 +1,4 @@
-name: Build test APK
+name: Build Light Wars solo APK
 
 on:
   push:
@@ -11,11 +11,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o LightWarsSensorTest.zip -d extracted
+        run: unzip -o LightWarsSolo.zip -d extracted
 
       - name: Enable AndroidX
         run: |
-          printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\n" > extracted/sensor-test/gradle.properties
+          printf "android.useAndroidX=true\nandroid.nonTransitiveRClass=true\n" > extracted/lightwars-solo/gradle.properties
 
       - uses: actions/setup-java@v4
         with:
@@ -27,10 +27,10 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build debug APK
-        working-directory: extracted/sensor-test
+        working-directory: extracted/lightwars-solo
         run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: sensor-test-apk
-          path: extracted/sensor-test/app/build/outputs/apk/debug/app-debug.apk
+          name: lightwars-solo-apk
+          path: extracted/lightwars-solo/app/build/outputs/apk/debug/app-debug.apk
